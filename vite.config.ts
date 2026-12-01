@@ -76,8 +76,8 @@ export default defineConfig(async ({ command }) => {
       target: 'es2022',
       sourcemap: false,
       assetsInlineLimit: 0,
-      // index.html is the dashboard, blocks.html the full SV2 blocks table, embed.html a single widget for other sites to frame.
-      rollupOptions: { input: ['index.html', 'blocks.html', 'embed.html'] },
+      // index.html is the dashboard, blocks.html the full SV2 blocks table.
+      rollupOptions: { input: ['index.html', 'blocks.html'] },
     },
     server: { host: '127.0.0.1' },
     preview: { host: '127.0.0.1' },

@@ -1,5 +1,4 @@
-// The pool leaderboard: Stratum V2 blocks grouped by pool, ranked by revenue. Shared by the
-// dashboard and the embeddable widget.
+// The pool leaderboard: Stratum V2 blocks grouped by pool, ranked by revenue.
 import { fmtBtc, fmtInt, fmtUsd } from './format';
 import type { Sv2Block } from './types';
 

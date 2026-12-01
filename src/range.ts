@@ -1,5 +1,5 @@
 // Time ranges: which Stratum V2 blocks fall inside one, how to name it, and what the growth chart
-// should draw for it. Shared by the dashboard and the embeddable widgets.
+// should draw for it.
 import type { ChartModel } from './chart';
 import { fmtClock, fmtDay, fmtInt } from './format';
 import type { RangeKey, Summary, Sv2Block } from './types';
@@ -17,11 +17,6 @@ export function firstAtOrAbove(blocks: Sv2Block[], height: number): number {
     else high = middle;
   }
   return low;
-}
-
-/** The Stratum V2 blocks inside a range, oldest first. */
-export function blocksInRange(data: Summary, range: RangeKey): Sv2Block[] {
-  return data.sv2.slice(firstAtOrAbove(data.sv2, data.ranges[range]));
 }
 
 export function describeRange(range: RangeKey, start: number): string {
