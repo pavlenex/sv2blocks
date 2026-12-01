@@ -4,7 +4,7 @@
     "description": "Stratum V2 mainnet blocks tracker.",
     "url": "https://sv2blocks.com/",
     "defaultTheme": "dark",
-    "defaultRange": "ALL"
+    "defaultRange": "1M"
   },
   "mempool": {
     "apiBase": "https://mempool.space/api",
