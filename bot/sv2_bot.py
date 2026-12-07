@@ -24,8 +24,10 @@ import json
 import logging
 import os
 import re
+import socket
 import sys
 import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -90,6 +92,8 @@ DEFAULT_NOSTR_RELAYS = (
 )
 MAX_NOSTR_RELAYS = 12
 NOSTR_TIMEOUT = 10
+NOSTR_MAX_MESSAGE_BYTES = 20_000
+NOSTR_MAX_FRAMES = 16
 NOSTR_KIND_TEXT_NOTE = 1
 # Blocks waiting for Telegram or Discord are kept in state.json; this caps each queue if the
 # service stays unreachable or misconfigured for a long time.
@@ -416,6 +420,11 @@ def handle_for_pool(
         if matches(pool) and is_taggable_pool(pool):
             return str(pool["handle"]).lstrip("@")
     return None
+
+
+def strip_mentions(text: str) -> str:
+    """Remove leading '@' from handle-like tokens in untrusted text so platforms do not treat them as mentions."""
+    return re.sub(r"(?<![A-Za-z0-9_])@+(?=[A-Za-z0-9_])", "", text)
 
 
 def format_tweet(
@@ -1096,6 +1105,85 @@ def _printable(text: Any, limit: int = 80) -> str:
     return "".join(char if 32 <= ord(char) < 127 else " " for char in str(text))[:limit].strip()
 
 
+def _recv_nostr_text(connection: Any, deadline: float) -> Optional[str]:
+    """Read one WebSocket text message within `deadline` and `NOSTR_MAX_MESSAGE_BYTES`.
+
+    Uses frame-level reads when available so a relay cannot bypass the deadline or size cap by
+    streaming endless continuation/control frames or an oversized payload before `recv()` returns.
+    """
+    if not hasattr(connection, "recv_frame"):
+        if time.monotonic() > deadline:
+            raise TimeoutError("relay deadline exceeded")
+        raw = connection.recv()
+        if isinstance(raw, bytes) or len(raw) > NOSTR_MAX_MESSAGE_BYTES:
+            return None
+        return raw
+
+    abnf = getattr(websocket, "ABNF", None)
+    opcode_cont = getattr(abnf, "OPCODE_CONT", 0x0)
+    opcode_text = getattr(abnf, "OPCODE_TEXT", 0x1)
+    opcode_binary = getattr(abnf, "OPCODE_BINARY", 0x2)
+    opcode_close = getattr(abnf, "OPCODE_CLOSE", 0x8)
+    opcode_ping = getattr(abnf, "OPCODE_PING", 0x9)
+    opcode_pong = getattr(abnf, "OPCODE_PONG", 0xA)
+
+    chunks: list[bytes] = []
+    total_bytes = 0
+    is_binary = False
+    for _ in range(NOSTR_MAX_FRAMES):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("relay deadline exceeded")
+        if hasattr(connection, "settimeout"):
+            connection.settimeout(remaining)
+        frame = connection.recv_frame()
+        if frame is None:
+            raise ConnectionError("relay closed")
+        opcode = getattr(frame, "opcode", None)
+        data = getattr(frame, "data", b"")
+        if isinstance(data, str):
+            data = data.encode("utf-8")
+        elif not isinstance(data, (bytes, bytearray)):
+            data = bytes(data)
+        fin = bool(getattr(frame, "fin", 1))
+
+        if opcode == opcode_close:
+            raise ConnectionError("relay closed")
+        if opcode in (opcode_ping, opcode_pong):
+            continue
+        if opcode == opcode_text:
+            if chunks or is_binary:
+                raise ValueError("unexpected text frame")
+            total_bytes += len(data)
+            if total_bytes > NOSTR_MAX_MESSAGE_BYTES:
+                raise ValueError("relay message too large")
+            chunks.append(bytes(data))
+            if fin:
+                return b"".join(chunks).decode("utf-8", errors="replace")
+        elif opcode == opcode_binary:
+            if chunks or is_binary:
+                raise ValueError("unexpected binary frame")
+            is_binary = True
+            total_bytes += len(data)
+            if total_bytes > NOSTR_MAX_MESSAGE_BYTES:
+                raise ValueError("relay message too large")
+            if fin:
+                return None
+        elif opcode == opcode_cont:
+            if not chunks and not is_binary:
+                raise ValueError("unexpected continuation frame")
+            total_bytes += len(data)
+            if total_bytes > NOSTR_MAX_MESSAGE_BYTES:
+                raise ValueError("relay message too large")
+            if not is_binary:
+                chunks.append(bytes(data))
+            if fin:
+                return None if is_binary else b"".join(chunks).decode("utf-8", errors="replace")
+        else:
+            raise ValueError("unexpected websocket opcode")
+    raise ValueError("too many websocket frames")
+
+
 class NostrClient:
     """Posts notes to Nostr relays as one account.
 
@@ -1158,16 +1246,39 @@ class NostrClient:
     def _publish(self, relay: str, event: dict[str, Any]) -> tuple[bool, str]:
         """Hand the note to one relay and wait for its verdict."""
         connection = None
+        timed_out = threading.Event()
+
+        def abort_connection() -> None:
+            timed_out.set()
+            conn = connection
+            if conn is None:
+                return
+            sock = getattr(conn, "sock", None)
+            if sock is not None:
+                try:
+                    sock.shutdown(socket.SHUT_RDWR)
+                except Exception:
+                    pass
+            abort_fn = getattr(conn, "abort", None) or getattr(conn, "close", None)
+            if abort_fn is not None:
+                try:
+                    abort_fn()
+                except Exception:
+                    pass
+
+        timer = threading.Timer(self.timeout, abort_connection)
+        timer.daemon = True
         try:
             connection = self._connect(relay, timeout=self.timeout, header=[f"User-Agent: {self.user_agent}"])
-            connection.send(json.dumps(["EVENT", event], separators=(",", ":"), ensure_ascii=False))
             deadline = time.monotonic() + self.timeout
+            timer.start()
+            connection.send(json.dumps(["EVENT", event], separators=(",", ":"), ensure_ascii=False))
             # A relay may send other messages first (a notice, a request to log in); skip a few.
             for _ in range(8):
                 if time.monotonic() > deadline:
                     break
-                raw = connection.recv()
-                if isinstance(raw, bytes) or len(raw) > 20_000:
+                raw = _recv_nostr_text(connection, deadline)
+                if raw is None:
                     continue
                 try:
                     message = json.loads(raw)
@@ -1180,10 +1291,11 @@ class NostrClient:
                 if message[2] is True or reason.startswith("duplicate"):
                     return True, reason
                 return False, reason or "refused"
-            return False, "no answer"
+            return False, "TimeoutError" if timed_out.is_set() else "no answer"
         except Exception as exc:  # a relay being down or odd must never stop the others
-            return False, type(exc).__name__
+            return False, "TimeoutError" if timed_out.is_set() else type(exc).__name__
         finally:
+            timer.cancel()
             if connection is not None:
                 try:
                     connection.close()
@@ -1285,6 +1397,7 @@ def channels_from_env(template: str, jdp_template: str = DEFAULT_JDP_TEMPLATE) -
                 telegram,
                 text_for("TELEGRAM_TEMPLATE", template),
                 env_flag("TELEGRAM_INCLUDE_LINK", True),
+                strip_mentions,
                 jdp_template=text_for("TELEGRAM_JDP_TEMPLATE", jdp_template),
             )
         )
@@ -1512,7 +1625,7 @@ def display_pool(
 ) -> str:
     handle = handle_for_pool(name, slug=slug, pools=pools, overrides=overrides)
     if not handle:
-        return name
+        return strip_mentions(name)
     return handle if handle.startswith("@") else "@" + handle
 
 
@@ -1688,18 +1801,19 @@ def process(
         active_template = jdp_template if (is_jdp and jdp_template) else template
         try:
             reward = format_reward_btc(block_reward_sats(block, mempool))
+            matched_tag = cls.get("matched_text")
             text = format_tweet(
                 template=active_template,
-                pool_name=name,
+                pool_name=strip_mentions(name),
                 pool_display=display,
                 height=height,
                 block_hash=block_hash,
                 count=count,
                 when=when,
-                tag=cls.get("matched_text"),
+                tag=strip_mentions(matched_tag) if matched_tag else None,
                 reward=reward,
                 include_link=include_link,
-                miner=miner,
+                miner=strip_mentions(miner) if miner else None,
             )
         except Exception:
             counts[name] = count - 1
@@ -2042,7 +2156,14 @@ def self_test() -> int:
     assert display_pool("Unknown", pools=fixtures) == "Unknown"
     # An explicit .env override still wins.
     assert handle_for_pool("wiz", pools=fixtures, overrides={"wiz": "@wiz"}) == "wiz"
-    print("  [ok] tagging rules (high+pool only)")
+    # Untrusted miner/pool strings cannot inject @mentions.
+    assert strip_mentions("@victim") == "victim"
+    assert strip_mentions("@@victim") == "victim"
+    assert strip_mentions("hi @victim and .@other") == "hi victim and .other"
+    assert strip_mentions("alice@pool") == "alice@pool"
+    assert strip_mentions("a@@b") == "a@b"
+    assert display_pool("@victim", pools=[]) == "victim"
+    print("  [ok] tagging rules (high+pool only) and mention stripping")
 
     assert is_duplicate_post_error(RuntimeError('HTTP 403 from https://api.x.com/2/tweets: {"detail":"You are not allowed to create a Tweet with duplicate content."}'))
     assert not is_duplicate_post_error(RuntimeError('HTTP 403 from https://api.x.com/2/tweets: {"detail":"Forbidden"}'))
@@ -2390,7 +2511,71 @@ def self_test() -> int:
             assert flush_channel(state, path, up, save=True) == 0
             assert relay.events[0]["created_at"] == queued_at
             assert state["posted"]["aa"]["nostr_id"] == relay.events[0]["id"] == nostr_event(key, "queued block", queued_at)["id"]
-        print("  [ok] Nostr: key decoding, signing, relay answers, and identical notes on retry")
+
+        # Frame-level Nostr bounds: fragmented OK works; endless fragments, oversized payloads, and hung sockets stop.
+        class FakeFrame:
+            def __init__(self, opcode: int, data: bytes, fin: int = 1) -> None:
+                self.opcode = opcode
+                self.data = data
+                self.fin = fin
+
+        class FakeFrameRelay:
+            def __init__(self, mode: str) -> None:
+                self.mode = mode
+                self.frames: list[FakeFrame] = []
+                self.aborted = threading.Event()
+                self.timeouts: list[float] = []
+
+            def __call__(self, address: str, timeout: Any = None, header: Any = None) -> "FakeFrameRelay":
+                return self
+
+            def settimeout(self, timeout: float) -> None:
+                self.timeouts.append(timeout)
+
+            def send(self, raw: str) -> None:
+                _kind, event = json.loads(raw)
+                ok_bytes = json.dumps(["OK", event["id"], True, ""]).encode("utf-8")
+                if self.mode == "fragmented_ok":
+                    mid = len(ok_bytes) // 2
+                    self.frames = [
+                        FakeFrame(0x9, b"ping", fin=1),
+                        FakeFrame(0x1, ok_bytes[:mid], fin=0),
+                        FakeFrame(0x0, ok_bytes[mid:], fin=1),
+                    ]
+                elif self.mode == "endless_fragments":
+                    self.frames = [FakeFrame(0x1, b"a", fin=0)] + [FakeFrame(0x0, b"a", fin=0)] * 50
+                elif self.mode == "oversized":
+                    self.frames = [FakeFrame(0x1, b"x" * 15_000, fin=0), FakeFrame(0x0, b"x" * 10_000, fin=1)]
+
+            def recv_frame(self) -> FakeFrame:
+                if self.mode == "hang":
+                    self.aborted.wait(timeout=2.0)
+                    raise OSError("aborted")
+                return self.frames.pop(0)
+
+            def abort(self) -> None:
+                self.aborted.set()
+
+            def close(self) -> None:
+                self.aborted.set()
+
+        frag_relay = FakeFrameRelay("fragmented_ok")
+        assert NostrClient(secret=key, relays=["wss://relay.example"], connect=frag_relay, timeout=2).post("frag", queued_at=9)
+        assert frag_relay.timeouts, "settimeout should be updated before frame reads"
+        for abusive in ("endless_fragments", "oversized"):
+            try:
+                NostrClient(secret=key, relays=["wss://relay.example"], connect=FakeFrameRelay(abusive), timeout=2).post("x", queued_at=9)
+                raise AssertionError(f"{abusive} must be rejected")
+            except NostrError:
+                pass
+        hang_relay = FakeFrameRelay("hang")
+        t0 = time.monotonic()
+        try:
+            NostrClient(secret=key, relays=["wss://relay.example"], connect=hang_relay, timeout=0.15).post("x", queued_at=9)
+            raise AssertionError("hung relay must time out")
+        except NostrError:
+            assert hang_relay.aborted.is_set() and (time.monotonic() - t0) < 1.5
+        print("  [ok] Nostr: key decoding, signing, relay answers, frame/timeout bounds, and identical notes on retry")
 
     # --verbose must not let the HTTP or OAuth libraries log addresses or signing details.
     levels = {name: logging.getLogger(name).level for name in ("urllib3", "requests", "requests_oauthlib", "oauthlib")}

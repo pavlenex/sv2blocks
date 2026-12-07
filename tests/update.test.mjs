@@ -110,9 +110,9 @@ test('resumes from the deployed site when nothing is on disk', async () => {
   }
 });
 
-test('looks for previous data over https first, and over http only when that is all the site has', () => {
+test('upgrades non-local previous data URLs to https and never falls back to plaintext http', () => {
   // What GitHub reports for a custom domain before its certificate exists.
-  assert.deepEqual(previousDataUrls('http://sv2blocks.com'), ['https://sv2blocks.com/data/chain.json', 'http://sv2blocks.com/data/chain.json']);
+  assert.deepEqual(previousDataUrls('http://sv2blocks.com'), ['https://sv2blocks.com/data/chain.json']);
   assert.deepEqual(previousDataUrls('https://sv2blocks.com/'), ['https://sv2blocks.com/data/chain.json']);
   assert.deepEqual(previousDataUrls('https://pavlenex.github.io/sv2blocks'), ['https://pavlenex.github.io/sv2blocks/data/chain.json']);
   assert.deepEqual(previousDataUrls('http://127.0.0.1:4000/site'), ['http://127.0.0.1:4000/site/data/chain.json']);

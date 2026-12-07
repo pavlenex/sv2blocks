@@ -39,8 +39,9 @@ async function writeJson(file, value) {
 }
 
 /**
- * Where to look for the data the live site already has. GitHub reports a custom domain as http://
- * until its certificate is issued, so https is tried first and plain http only as a fallback.
+ * Where to look for the data the live site already has. GitHub may report a custom domain as
+ * http:// before its certificate is issued, so non-local addresses are upgraded to https:// and
+ * never fetched over plaintext http://.
  */
 export function previousDataUrls(siteUrl) {
   let url;
@@ -55,9 +56,7 @@ export function previousDataUrls(siteUrl) {
   const path = `${url.pathname.replace(/\/+$/, '')}/data/chain.json`;
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.hostname.endsWith('.local');
   if (local) return [`${url.protocol}//${url.host}${path}`];
-  const urls = [`https://${url.host}${path}`];
-  if (url.protocol === 'http:') urls.push(`http://${url.host}${path}`);
-  return urls;
+  return [`https://${url.host}${path}`];
 }
 
 /** readPrevious found no data, and the site did not even answer with a clean "not found". */
@@ -78,9 +77,6 @@ async function readPrevious(dataDir, previousUrl, timeoutMs) {
     try {
       const chain = decodeChain(await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs, retries: 2, log }));
       log(`Loaded ${chain.t.length} stored blocks from ${url}.`);
-      if (url.startsWith('http://') && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) && !new URL(url).hostname.endsWith('.local')) {
-        log('This was read over plain http. Tick "Enforce HTTPS" in the Pages settings once it is offered.');
-      }
       return chain;
     } catch (error) {
       if (error instanceof HttpError && error.status === 404) {
