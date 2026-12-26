@@ -1,0 +1,919 @@
+{
+  "discord_pending": [],
+  "initialized": true,
+  "last_hash": "000000000000000000018eae16eb4be7e158123cee1072e79713e152369fafcf",
+  "last_height": 981713,
+  "nostr_pending": [],
+  "pool_counts": {
+    "MARA Pool": 71
+  },
+  "posted": {
+    "000000000000000000000577c9e3071c58555ae51849e8d5f2e6788ab22dae9d": {
+      "count": 23,
+      "discord_id": "1580781589909209300",
+      "height": 979633,
+      "nostr_id": "7e1ed6502fcf815d6854805bb9c60dc6ea7b0db1fbc4f1208d42cbf3cf99033c",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 19,
+      "ts": 1796957580,
+      "tweet_id": "2131222855719453034"
+    },
+    "000000000000000000000c54a7c72780a5db06b6c4f458cdeb11c08083b4b9bd": {
+      "count": 58,
+      "discord_id": "1584639516474605628",
+      "height": 981096,
+      "nostr_id": "ddf71a71fdb0815c35afb2cccfe2f90491e9ad3ce754112b7f337a8c61103ace",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 54,
+      "ts": 1797876849,
+      "tweet_id": "2135080780850217179"
+    },
+    "000000000000000000001022e77d5fca2ebdd05eff4958dcbe3794e319b27cee": {
+      "count": 34,
+      "discord_id": "1582031051255980113",
+      "height": 980140,
+      "nostr_id": "85ee22bd43c9722d468936845201c87a23b7457a97b81de159aaac0d389e6a6b",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 30,
+      "ts": 1797255122,
+      "tweet_id": "2132472317938647043"
+    },
+    "000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947": {
+      "count": 31,
+      "discord_id": "1581691259322499132",
+      "height": 979994,
+      "nostr_id": "d42d2e11cd12a955003ee47f49deb984fb291f1ab59a91b63dfc5374d9371741",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 27,
+      "ts": 1797174547,
+      "tweet_id": "2132132525275287880"
+    },
+    "0000000000000000000015084cd163b5f0f03c57fb8bfdb8a123579cd5218b7f": {
+      "count": 16,
+      "discord_id": "1578067379680972840",
+      "height": 978633,
+      "nostr_id": "56d92240c6aba5fe673b18d8222fa9c29e5de853db05ecfe7874a029224bee27",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 12,
+      "ts": 1796310023,
+      "tweet_id": "2128508644400767161"
+    },
+    "0000000000000000000015ba2b9c3b7f3a7982495c68972884f6a40b6622c2cf": {
+      "count": 57,
+      "discord_id": "1584616919674388691",
+      "height": 981088,
+      "nostr_id": "06c561337d8506ab925c4dd28175652e33e485e19ef13ea5f513366ae1f26032",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 53,
+      "ts": 1797870189,
+      "tweet_id": "2135058184935215336"
+    },
+    "000000000000000000001e0a5abd559dee9339fb073aeb024237cca69bc5b7a1": {
+      "count": 46,
+      "discord_id": "1583076745051901952",
+      "height": 980538,
+      "nostr_id": "3ce75cbcc3c3e080d5205eeb7fada3d981e29f3c5e377ac2ef47dd5db1ba5b1b",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 42,
+      "ts": 1797502259,
+      "tweet_id": "2133518010958942518"
+    },
+    "000000000000000000001ea05bf84e2ddd22be24560e2b3bfeef522cd0840c83": {
+      "count": 62,
+      "discord_id": "1585307796323307621",
+      "height": 981315,
+      "nostr_id": "7e1384934c2510db1fdd1ca212bd2dec3c6e9b1ecd362b31b4701d7d22d49e52",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 58,
+      "ts": 1798036127,
+      "tweet_id": "2135749061882102142"
+    },
+    "00000000000000000000260c295fe882ec1a39ff71644270f21abc176af5126f": {
+      "count": 33,
+      "discord_id": "1581955575670120489",
+      "height": 980107,
+      "nostr_id": "04f09cd50227e212225a6c45f0cf05381ff7d4f4398bb57d71aede7dbf298eba",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 29,
+      "ts": 1797235978,
+      "tweet_id": "2132396841836650579"
+    },
+    "000000000000000000002995b48ee419820286d95093e7debc80a533c22a4505": {
+      "count": 13,
+      "discord_id": "1577301165085818920",
+      "height": 978330,
+      "nostr_id": "c4f3cd80cbe4dd428816787f279a62b5db7cfdd537dd2997f7bc4e1e3bf62092",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 9,
+      "ts": 1796127142,
+      "tweet_id": "2127742430673867091"
+    },
+    "000000000000000000002bc870ff6abcafd918912738da6f09f63e8f629fc4d8": {
+      "count": 18,
+      "discord_id": "1578675160272212048",
+      "height": 978848,
+      "nostr_id": "6e0362b215609785a0f7f76de39c2c70459fe5b7d0689e5df04a4e7b90eaf508",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 14,
+      "ts": 1796454600,
+      "tweet_id": "2129116426963140911"
+    },
+    "0000000000000000000033090be4c0745964b66791d8c6fc503cc9df16ab7633": {
+      "count": 69,
+      "discord_id": "1586028638686548039",
+      "height": 981560,
+      "nostr_id": "130253849e6ce023059cf3eb4559b57751079da24f2bd57e5c5e027d616f69d8",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 65,
+      "ts": 1798208148,
+      "tweet_id": "2136469905511698880"
+    },
+    "00000000000000000000378244f078cf5bfd14ed0f8c47c6ef5db2e0924637f7": {
+      "count": 28,
+      "discord_id": "1581540283424968747",
+      "height": 979922,
+      "nostr_id": "b7d20f5494ffb5156e061806af415c5d0381465fbd1f62a4a659664d0cbf2f1f",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 24,
+      "ts": 1797138737,
+      "tweet_id": "2131981549293773269"
+    },
+    "00000000000000000000482c1ab5fae0e0c75fb2d1efbf9071f63394edfb72bf": {
+      "count": 53,
+      "discord_id": "1584190347788029994",
+      "height": 980926,
+      "nostr_id": "7a4c33563c722aa923eb5d676d8ab6c5cdca89cb2cca9092a69fa908f9a0e166",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 49,
+      "ts": 1797770264,
+      "tweet_id": "2134631613648732435"
+    },
+    "000000000000000000004ba11908147bc9b97978e485a78053a2bd9ae92a6fa7": {
+      "count": 52,
+      "discord_id": "1584179049813639330",
+      "height": 980921,
+      "nostr_id": "9ab4c45b03b4c1c29ee79289fd543c92189cbb0bddda7cb7d1629dfbd3154821",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 48,
+      "ts": 1797767540,
+      "tweet_id": "2134620315783479712"
+    },
+    "0000000000000000000058dd452279899d6eb03e66f03bab5634eadc45c9ef14": {
+      "count": 29,
+      "discord_id": "1581653540823371926",
+      "height": 979975,
+      "nostr_id": "6a496797d35691218d9805ca89c6d31a5594dd62e2dce30edaf5283f5476776d",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 25,
+      "ts": 1797164585,
+      "tweet_id": "2132094805895454921"
+    },
+    "000000000000000000005a917b4e9c26564161e2e81b491c91ffd67b1b2b5810": {
+      "count": 64,
+      "discord_id": "1585469973411926119",
+      "height": 981370,
+      "nostr_id": "45ed04fadaf0e36971487c56906030588b8a31b72afb079c2e69fa2eb09bc8ca",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 60,
+      "ts": 1798073617,
+      "tweet_id": "2135911237967855733"
+    },
+    "000000000000000000006307defef99d8ddbc36f55578fbdb51e37a5352b0891": {
+      "count": 32,
+      "discord_id": "1581902635806756894",
+      "height": 980086,
+      "nostr_id": "616182043abcf467a6fb8d726ff4bc3e868c99744e1b319e85934859eab478d9",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 28,
+      "ts": 1797224097,
+      "tweet_id": "2132343901784871191"
+    },
+    "0000000000000000000064c7885363f3b21fab4d062dfe08822c59845a798615": {
+      "count": 43,
+      "discord_id": "1582792818567414012",
+      "height": 980431,
+      "nostr_id": "8617e6c1c82b0e0e4a0b16b2474e301cb77075335f7f83a3d9d12a42c8076a4a",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 39,
+      "ts": 1797437474,
+      "tweet_id": "2133234084369580057"
+    },
+    "000000000000000000006cdec6c4df7d107d0169e18be4d32eca86235759315e": {
+      "count": 10,
+      "discord_id": "1575187198658093168",
+      "height": 977536,
+      "nostr_id": "5add79b11dede6ca890bb4f67c923fbd7e86533d4f85a2e6dff9ab43c8f50862",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 6,
+      "ts": 1795623516,
+      "tweet_id": "2125628465168699873"
+    },
+    "000000000000000000006d52bda0233e0a5edfd80d95fc0ecd5d0b5f7790377b": {
+      "count": 39,
+      "discord_id": "1582450062145880148",
+      "height": 980301,
+      "nostr_id": "5a7c6a2b95650b3d5b5f3de7677b6521a67c80b66c83ba962f5d20979ad86ae7",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 35,
+      "ts": 1797354561,
+      "tweet_id": "2132891328392351857"
+    },
+    "0000000000000000000083e202998c360363fbabcaf50d23f7bba67f8bf57d20": {
+      "count": 19,
+      "discord_id": "1578879031812689970",
+      "height": 978931,
+      "nostr_id": "8b2df68304f15dcff05872d8e2fa69a8fde152cc5dc82c669548a4b82972a9cd",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 15,
+      "ts": 1796503936,
+      "tweet_id": "2129320297845211581"
+    },
+    "000000000000000000008bea37d3c1a65307105060debc373705b62a895c8e52": {
+      "count": 22,
+      "discord_id": "1579634045015564309",
+      "height": 979208,
+      "nostr_id": "3c68fd8db489c7e4ba5b4814dcf0beae4aa45815d3a65c61a24c40262490b34b",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 18,
+      "ts": 1796683391,
+      "tweet_id": "2130075310372585484"
+    },
+    "00000000000000000000985023033ec246f0a1cadfdeb7213272d298e8d7c426": {
+      "count": 8,
+      "height": 977363,
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "ts": 1795523381,
+      "tweet_id": "2125209426265088310"
+    },
+    "000000000000000000009a1bfd2e61e23d7955b0d3eaae309a8b9c8d94821909": {
+      "count": 21,
+      "discord_id": "1579279136806150145",
+      "height": 979080,
+      "nostr_id": "8c790dcc2674f1b17d893527eea0dc89416e70b255ea550ce852e6c2470d64d3",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 17,
+      "ts": 1796599367,
+      "tweet_id": "2129720402524230000"
+    },
+    "000000000000000000009b0d64281f58b51e2904551479a89bad95be221487d0": {
+      "count": 41,
+      "discord_id": "1582544425932824800",
+      "height": 980336,
+      "nostr_id": "2f32d68407a5dd4e47c1617837d74878675b85b3c6cd9ff3a3191bbea3badf2a",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 37,
+      "ts": 1797377438,
+      "tweet_id": "2132985693110411373"
+    },
+    "00000000000000000000a8ca0056930bcc8a380ff3190341040504787be881f0": {
+      "count": 27,
+      "discord_id": "1581513907582017657",
+      "height": 979914,
+      "nostr_id": "f7af022fcbb9eef8c20d5902f9ad81aca560ff1cd74b96b86651ceef0b9246a7",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 23,
+      "ts": 1797131484,
+      "tweet_id": "2131955174012809439"
+    },
+    "00000000000000000000ad9600c0f911fc77bf4f9d84a936f88e269cb83ac9fc": {
+      "count": 67,
+      "discord_id": "1585843663722778685",
+      "height": 981497,
+      "nostr_id": "436d09292fc0d1d1b64a76d6847901ec4c9d574e92d212c91a9468f9d68a558a",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 63,
+      "ts": 1798162407,
+      "tweet_id": "2136284929763762496"
+    },
+    "00000000000000000000ad96bb1fd1ab10e1497031e613f595c967befe042972": {
+      "count": 11,
+      "discord_id": "1575508073462890647",
+      "height": 977682,
+      "nostr_id": "afb9c76c0adf2ba7ca76beaa012f4dd53999dcc1f068c7026d5b39a14194960a",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 7,
+      "ts": 1795699936,
+      "tweet_id": "2125949340128608434"
+    },
+    "00000000000000000000afb28c5823238d7329aac9ec7857e408859d22a09eba": {
+      "count": 12,
+      "discord_id": "1576342302400450741",
+      "height": 977987,
+      "nostr_id": "1797f230216e3fa1d16f2f0fd01bae86e20f6ccb59091eac07bd4c64787ad599",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 8,
+      "ts": 1795899450,
+      "tweet_id": "2126783569146028115"
+    },
+    "00000000000000000000b00336bdcfe234cc3ee857ad12430be30f576419606b": {
+      "count": 70,
+      "discord_id": "1586255141642965112",
+      "height": 981647,
+      "nostr_id": "1285f8b0e804d190d0638be80a4948090801c69c7f4b6bede0be3724769dcaf3",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 66,
+      "ts": 1798261925,
+      "tweet_id": "2136696407201349928"
+    },
+    "00000000000000000000c166bebd8476d567091f24a030036469b01ca64b0038": {
+      "count": 51,
+      "discord_id": "1584103556024246282",
+      "height": 980893,
+      "nostr_id": "c6a8322ad8ce78f90ea43e24aa24c9160e91dbe634fbd7927ede1700c55661e3",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 47,
+      "ts": 1797748465,
+      "tweet_id": "2134544821771506018"
+    },
+    "00000000000000000000c62befcbe60a8a609f0fd0b3180d9e413b00834bbe7b": {
+      "count": 59,
+      "discord_id": "1584854643954159647",
+      "height": 981147,
+      "nostr_id": "bd8914c8e2d507c70bf027e26af4e7febb04a662dd9b0be8f00200354f7a13b4",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 55,
+      "ts": 1797928915,
+      "tweet_id": "2135295909680570579"
+    },
+    "00000000000000000000c8eafdd2b9dbc3a981ddae7a1d6c6f40db3015c6bde3": {
+      "count": 56,
+      "discord_id": "1584514940000014470",
+      "height": 981050,
+      "nostr_id": "42f97698008d9893538dd0b5bffbe9d228848fbef4b1487ce3472524ac1f94a9",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 52,
+      "ts": 1797846257,
+      "tweet_id": "2134956206171005025"
+    },
+    "00000000000000000000cf1a73aa430bea0e553f8170a43e0ae67a36cc1a2cf8": {
+      "count": 17,
+      "discord_id": "1578656226600951829",
+      "height": 978841,
+      "nostr_id": "f8aa0d530b5ede49d2080b05b3aff3912e7055de5f4ce5c29ff0c0b9a1fc8997",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 13,
+      "ts": 1796449798,
+      "tweet_id": "2129097493237407897"
+    },
+    "00000000000000000000e66d4ad9d082523110969977bfbc21e1e0f2181b90c4": {
+      "count": 36,
+      "discord_id": "1582197058423488512",
+      "height": 980207,
+      "nostr_id": "f9726ecbbf2add42d29d09d5535e59f79d5e2ffd1cf1ff1489da899a9372c234",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 32,
+      "ts": 1797295091,
+      "tweet_id": "2132638324498067627"
+    },
+    "00000000000000000000e6a008e88eac35dc6d2904b9e0220fc5b249d6c1ded2": {
+      "count": 63,
+      "discord_id": "1585413399892992082",
+      "height": 981350,
+      "nostr_id": "880bd18b42c853cc72a601dd8918113e76191df017b7d7c6445a49ee90b63c77",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 59,
+      "ts": 1798061291,
+      "tweet_id": "2135854665891737869"
+    },
+    "00000000000000000000e862278cd4d0deb782f8a00f9af1be00eef904bf07d4": {
+      "count": 47,
+      "discord_id": "1583348613676011741",
+      "height": 980630,
+      "nostr_id": "78933212570dc2512c8a7d0eb53022ee8dcf7184ff07dfa7cf50cd65b10a967b",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 43,
+      "ts": 1797569085,
+      "tweet_id": "2133789879242997802"
+    },
+    "00000000000000000000f140043ee28de7fd5eed4770ec8d8bb43cba8a38cba6": {
+      "count": 38,
+      "discord_id": "1582404790523138214",
+      "height": 980284,
+      "nostr_id": "3260d1c2d51c942903f97de20853b7ded8e131a0356c3571244e465775b2dd90",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 34,
+      "ts": 1797344125,
+      "tweet_id": "2132846056685580360"
+    },
+    "00000000000000000001025238410df7084d7525bd2af38879f9664bbd748742": {
+      "count": 26,
+      "discord_id": "1581453538465292519",
+      "height": 979886,
+      "nostr_id": "3a29b5727dc6306befbb7443b2bb45c1ae226a2aa1c440e2b149d8e9b343003f",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 22,
+      "ts": 1797117974,
+      "tweet_id": "2131894804305055868"
+    },
+    "0000000000000000000103a57c7e01b5fb4e56860232987585f894b5d69553ff": {
+      "count": 9,
+      "discord_id": "1575036232356995155",
+      "height": 977478,
+      "nostr_id": "5113b5df5c81d4dc5b12658eb0c005a94bc063d5c0410948980442deacf14c92",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 5,
+      "ts": 1795588141,
+      "tweet_id": "2125477497852616977"
+    },
+    "0000000000000000000107771cd363709e210cc83008184b6ef0986b0cedc9c0": {
+      "count": 71,
+      "discord_id": "1586368767363915877",
+      "height": 981686,
+      "nostr_id": "8016bed4c0a798a8373826668bc5ce1ef16e30346f425f3e6aa26d9ea911be12",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 67,
+      "ts": 1798286932,
+      "tweet_id": "2136810032935387431"
+    },
+    "00000000000000000001080aae5605af1fb5895a945bc436f0726da6023e2786": {
+      "count": 35,
+      "discord_id": "1582031067387269193",
+      "height": 980142,
+      "nostr_id": "1fdc0c7bb0058967e356dbb1c102216286bbb6fd5ab7b7ce28953982a03a9b48",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 31,
+      "ts": 1797255653,
+      "tweet_id": "2132472334975905835"
+    },
+    "000000000000000000010c5148d3dc19b0d2d79354aee02dfdca0d47d9f28183": {
+      "count": 40,
+      "discord_id": "1582518068716769352",
+      "height": 980328,
+      "nostr_id": "fbf156c116cc756eb3e79bc8c44d8cf33dc601120b10bbb6a70c3206de84390d",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 36,
+      "ts": 1797370441,
+      "tweet_id": "2132959334745391493"
+    },
+    "00000000000000000001101142b4322ecb7ac2bf00d9a5ab9284af1b219946f1": {
+      "count": 48,
+      "discord_id": "1583454393787744397",
+      "height": 980666,
+      "nostr_id": "bfdd4e56c5799218bb4950d27b3d52bceea46d693f90ed8204aca8bf0fbd8081",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 44,
+      "ts": 1797593620,
+      "tweet_id": "2133895660214620196"
+    },
+    "000000000000000000011c39dea31e9ffae0a3f775d9ab1a9697781ba2429759": {
+      "count": 30,
+      "discord_id": "1581683709575176292",
+      "height": 979990,
+      "nostr_id": "079f5eed7999dc622ba913f4971ea93c2bf8a6ea8ed8b5fe442c79f1f1fbb052",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 26,
+      "ts": 1797172786,
+      "tweet_id": "2132124975205360002"
+    },
+    "000000000000000000012399e92c1c3d11925f0c133e19c113d3c5a367c59f28": {
+      "count": 25,
+      "discord_id": "1581366624739663945",
+      "height": 979855,
+      "nostr_id": "f56c04ebd59d44d3b32c310ae8cde842cfbda37db93e5ce14b762b6b2b7cca46",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 21,
+      "ts": 1797096974,
+      "tweet_id": "2131807891782861108"
+    },
+    "00000000000000000001309e62c5f427af448e2408a9f18f6dba12e39d510a3e": {
+      "count": 14,
+      "discord_id": "1577512518715441262",
+      "height": 978412,
+      "nostr_id": "125fe721cbe871d2a4d698b9e79919e13595ae0ca42fd4391cbc79b317d5de38",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 10,
+      "ts": 1796178452,
+      "tweet_id": "2127953784923922567"
+    },
+    "000000000000000000014696bb6627a1072f531cc4b8bc378426e294b82fd4e9": {
+      "count": 65,
+      "discord_id": "1585507798215696496",
+      "height": 981386,
+      "nostr_id": "f374374983be095ee4e5e28fb4eb617b6eae2c88bf3dc6cd2719768c1013624e",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 61,
+      "ts": 1798083736,
+      "tweet_id": "2135949065250578527"
+    },
+    "0000000000000000000149272081ebdf1cfa87d74fc87c239035beae04617b00": {
+      "count": 60,
+      "discord_id": "1584854666485825611",
+      "height": 981148,
+      "nostr_id": "60ae191201cb166f115a953bbc6125cf242af710d3fa692c299813531ad9a568",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 56,
+      "ts": 1797929120,
+      "tweet_id": "2135295934196240449"
+    },
+    "00000000000000000001585d7f844b7de2f3d462e9e893922bbda23e14f408cb": {
+      "count": 45,
+      "discord_id": "1582955929689657525",
+      "height": 980505,
+      "nostr_id": "2fb8a9c211202f433ca48a77b7ca737243d62baeb643e5a06c898f8f0ac3e242",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 41,
+      "ts": 1797476209,
+      "tweet_id": "2133397195147841962"
+    },
+    "0000000000000000000165b33e59de619ce4e083f7a9f490ffb5ca853074e2d3": {
+      "count": 50,
+      "discord_id": "1583805241072296109",
+      "height": 980788,
+      "nostr_id": "d37766ea10f02caf15c51bec60a29f6474e06645faf18625f78f843ee158063b",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 46,
+      "ts": 1797677666,
+      "tweet_id": "2134246507020742791"
+    },
+    "0000000000000000000175310bd48d2be07ac4bc90fabd17c26a4695dadab7af": {
+      "count": 15,
+      "discord_id": "1577833769883410462",
+      "height": 978538,
+      "nostr_id": "effb5661140dbb4736bcecb5852f832ee7b8e09a3f496cf170f400f857980026",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 11,
+      "ts": 1796253730,
+      "tweet_id": "2128275035483947091"
+    },
+    "000000000000000000019885bd151efa9f16336b4781db95728f80a6cf129b25": {
+      "count": 55,
+      "discord_id": "1584254548120309800",
+      "height": 980955,
+      "nostr_id": "af9131986de7cfc6cf360ccf3f15942bfb7ba59a80ac5b4d2c9dd5a31160493c",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 51,
+      "ts": 1797784907,
+      "tweet_id": "2134695813951656082"
+    },
+    "00000000000000000001a0407c1324022d70630c2840bce7181e671de1632c33": {
+      "count": 54,
+      "discord_id": "1584235573697056829",
+      "height": 980945,
+      "nostr_id": "49e213a7594cff6626aa7b5976050a9faf100f6d187742e855ddfb6e3208c40e",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 50,
+      "ts": 1797780824,
+      "tweet_id": "2134676839377625513"
+    },
+    "00000000000000000001a6e085a732d2f6a9df1579667143c32d35550edf5c31": {
+      "count": 61,
+      "discord_id": "1585039742146191522",
+      "height": 981224,
+      "nostr_id": "506a49a303ea8b62401293f60a5c7193de2f21d873bfc9a7b4d40a50377d6472",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 57,
+      "ts": 1797971754,
+      "tweet_id": "2135481007923179967"
+    },
+    "00000000000000000001a77180e764ac74a25bc0aa516a4445790ed776161236": {
+      "count": 49,
+      "discord_id": "1583699532980551740",
+      "height": 980745,
+      "nostr_id": "aea081135b4c75f7cebdfa17914e82f908bc0aa6bfb4e7bda5ae3faf202a5d44",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 45,
+      "ts": 1797652792,
+      "tweet_id": "2134140799034040813"
+    },
+    "00000000000000000001a89ee2317addf506f6f49ef2afd52a091b269cc8a778": {
+      "count": 68,
+      "discord_id": "1585949379880292402",
+      "height": 981537,
+      "nostr_id": "98b23934c1610a806aa18e2d0e4b50e3804d129735ae1701b701cc1332ee4ad9",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 64,
+      "ts": 1798189151,
+      "tweet_id": "2136390645933629743"
+    },
+    "00000000000000000001b7f5c648f57a167b7ccba10da351420674ad37ceab10": {
+      "count": 24,
+      "discord_id": "1581302521778020535",
+      "height": 979818,
+      "nostr_id": "6220c205e00d2e4c8bfaa7e13705a365cf2fc60bee034beeb6d7dbf2de833a9c",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 20,
+      "ts": 1797080991,
+      "tweet_id": "2131743786808365115"
+    },
+    "00000000000000000001c4bd3687f36018e31953166b65c31aaec8b7ee324edd": {
+      "count": 44,
+      "discord_id": "1582916420273049754",
+      "height": 980483,
+      "nostr_id": "b5a2368a100a26b7833769ad01e1ebd4d32b7d94d0cb83b69c739386968cb433",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 40,
+      "ts": 1797466246,
+      "tweet_id": "2133357685693395227"
+    },
+    "00000000000000000001d5c68d9a57250f22057164feb8f01e21ccdf462a6d43": {
+      "count": 66,
+      "discord_id": "1585590780502745231",
+      "height": 981417,
+      "nostr_id": "279d073b9a6194904dfc390d4a98a3ac185f1796513bef179665892dda24c199",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 62,
+      "ts": 1798102439,
+      "tweet_id": "2136032046157906255"
+    },
+    "00000000000000000001daf4e552fc4a22d7666f48033fdc913229ccf0c5798b": {
+      "count": 20,
+      "discord_id": "1579203700688158850",
+      "height": 979043,
+      "nostr_id": "307d405073f92afd0f4ea77433ff671c09b6da7c3e73eaec53c8e50e3b0f6183",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 16,
+      "ts": 1796581286,
+      "tweet_id": "2129644967010156871"
+    },
+    "00000000000000000001ec80e5f3b3037b1c9aab2d277236578a3e773aa6d235": {
+      "count": 37,
+      "discord_id": "1582219715898638527",
+      "height": 980211,
+      "nostr_id": "dccf67819e534c96d2220bdcf2f2d18e988d2b5d8cffb9a0f1a239361f028bed",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 33,
+      "ts": 1797299839,
+      "tweet_id": "2132660977279623498"
+    },
+    "00000000000000000001f7a566d16e8e3f301253678628ce9a29213e0e3fca7a": {
+      "count": 42,
+      "discord_id": "1582551932780945488",
+      "height": 980341,
+      "nostr_id": "deab70b8164ae798fc3d5abcda10f70b4c59a7c694f8b31c46e36eeabdf468b6",
+      "pool": "MARA Pool",
+      "tag": "Sv2/MARA",
+      "telegram_id": 38,
+      "ts": 1797379367,
+      "tweet_id": "2132993199018746143"
+    }
+  },
+  "recent": [
+    {
+      "hash": "0000000000000000000055e39ec11e85d65cef2562a7751bc39fcfe613f5532a",
+      "height": 981664
+    },
+    {
+      "hash": "00000000000000000001074711f1331a234492e48741b9dc056403a162ad388c",
+      "height": 981665
+    },
+    {
+      "hash": "000000000000000000000b1f4a43aeffe658cb4fe6e19981ecfab988c986b1f6",
+      "height": 981666
+    },
+    {
+      "hash": "00000000000000000000144fb37d5348a7f88fb5d9c912cc21dc5651efe41133",
+      "height": 981667
+    },
+    {
+      "hash": "00000000000000000000363bdcf7b03aa2bb2de982c373a6b54baf973d37f21a",
+      "height": 981668
+    },
+    {
+      "hash": "00000000000000000000fb909d8070172cc746537baa097e19d5a468d47c9c5c",
+      "height": 981669
+    },
+    {
+      "hash": "000000000000000000018d97f601b6450372ddfa878e89eb060c5b015b5a7701",
+      "height": 981670
+    },
+    {
+      "hash": "00000000000000000000a3cb3d539c25567bd5650a202d6ad4363895bebbe623",
+      "height": 981671
+    },
+    {
+      "hash": "000000000000000000019f9df6e7d3bf6020d2477da18f06576e21214b243ae2",
+      "height": 981672
+    },
+    {
+      "hash": "000000000000000000008505473f5097a84b9eff3a0a6008ec70662226c53a9d",
+      "height": 981673
+    },
+    {
+      "hash": "00000000000000000001f5c21ec34d395f226d18043eb1358f68f34a7ddc316b",
+      "height": 981674
+    },
+    {
+      "hash": "00000000000000000001e354c4e194fac7332c74177843647d70fd3a791be48d",
+      "height": 981675
+    },
+    {
+      "hash": "00000000000000000000234ccc1e68482831d62ca4cb70762c1a79d422263e0a",
+      "height": 981676
+    },
+    {
+      "hash": "00000000000000000000dd0ae0c0caed83968d0d1792d5988b83f2dac6674352",
+      "height": 981677
+    },
+    {
+      "hash": "0000000000000000000033c3efbe8881ada2513589d2c86a19d929023c4e7383",
+      "height": 981678
+    },
+    {
+      "hash": "00000000000000000000873c8152b3ecb6b533614ebfdf8b2d06c4d661506cd8",
+      "height": 981679
+    },
+    {
+      "hash": "0000000000000000000160e5cfcbab41538070f1598e637f1bc752c0bd111870",
+      "height": 981680
+    },
+    {
+      "hash": "0000000000000000000063ad1588a2435f3f89f5bfa2f3b62923e850db492c49",
+      "height": 981681
+    },
+    {
+      "hash": "000000000000000000017149efe63b67137b682009fdf603044ef756ea16ce99",
+      "height": 981682
+    },
+    {
+      "hash": "000000000000000000019156cf2cf290a1452f041380d5111ac7c8527956c933",
+      "height": 981683
+    },
+    {
+      "hash": "0000000000000000000023203e3b8198b63cb7caf33b39b49f90265bb105b982",
+      "height": 981684
+    },
+    {
+      "hash": "000000000000000000006429785572100881060d70df4024c5d6ace10ec2bbb1",
+      "height": 981685
+    },
+    {
+      "hash": "0000000000000000000107771cd363709e210cc83008184b6ef0986b0cedc9c0",
+      "height": 981686
+    },
+    {
+      "hash": "0000000000000000000096d60f721a35725613ef0c16fe944d11a93e41caf446",
+      "height": 981687
+    },
+    {
+      "hash": "00000000000000000001ea5b7dfe9b27e3dab87211b2f00119c0d49c832adbb6",
+      "height": 981688
+    },
+    {
+      "hash": "000000000000000000018567aad4cec4efffaed57016c699734ca6d507146fab",
+      "height": 981689
+    },
+    {
+      "hash": "000000000000000000011869f4bc8eeb2423d383564b72f63ba2256a0ffc6d04",
+      "height": 981690
+    },
+    {
+      "hash": "000000000000000000001ccabdce6dee0c91b4dc1c27303c235c2c5dcf7cdf62",
+      "height": 981691
+    },
+    {
+      "hash": "0000000000000000000140ef8ef7631553fe4db21486265d71116e3901a6f7bc",
+      "height": 981692
+    },
+    {
+      "hash": "000000000000000000001dd1566bb926f9dcd5d73f7edad023eb3493abbe66ab",
+      "height": 981693
+    },
+    {
+      "hash": "00000000000000000000c6cc3c0a3e03aa9f2e13355ab507a00ea4b0756cbfac",
+      "height": 981694
+    },
+    {
+      "hash": "000000000000000000011373942bd0bfeb12bd3f5f3c14fe1bb79743f627ea8d",
+      "height": 981695
+    },
+    {
+      "hash": "0000000000000000000031363400268c848225df98e4fa40f8d88d6ca5074980",
+      "height": 981696
+    },
+    {
+      "hash": "00000000000000000001e7fd0156758e10522179e6b4d57c633acf77fe10bb6b",
+      "height": 981697
+    },
+    {
+      "hash": "000000000000000000013cea058227ea7468d59bf2931da44c0e34a2114d0a40",
+      "height": 981698
+    },
+    {
+      "hash": "00000000000000000001809d4ce478f4e22c6a4a00759330aa04caeb9964c71b",
+      "height": 981699
+    },
+    {
+      "hash": "000000000000000000000a3581e3699454a6e0a5a7287fc3372490383a5d0a5a",
+      "height": 981700
+    },
+    {
+      "hash": "000000000000000000005ba6d15f02db1263b2e76e2011c030dfb940d4ce37ca",
+      "height": 981701
+    },
+    {
+      "hash": "00000000000000000000ed8399e387d7598e090e3bdfb2fada0ec95d2dfe7285",
+      "height": 981702
+    },
+    {
+      "hash": "00000000000000000000b27258533a29761f27144aafa828ee27292eb21d0cc5",
+      "height": 981703
+    },
+    {
+      "hash": "000000000000000000012dbdcc992e18a2c5ee46d7f7c3415c50fb83efee4507",
+      "height": 981704
+    },
+    {
+      "hash": "00000000000000000001444f47c9a16eb48d54d0ceeed0d41efef7c057bac718",
+      "height": 981705
+    },
+    {
+      "hash": "000000000000000000019d71a60598f6089cd349708acc2031c5925ece484a18",
+      "height": 981706
+    },
+    {
+      "hash": "000000000000000000011f7a3b8dac5879d5d0551a8c7682132012fdff7e5a34",
+      "height": 981707
+    },
+    {
+      "hash": "0000000000000000000188fa4b94158010b0a77bfd7214ae4e601244b076287d",
+      "height": 981708
+    },
+    {
+      "hash": "000000000000000000001c2f88023896834fd9ed295957f6b0a91d6d029d279a",
+      "height": 981709
+    },
+    {
+      "hash": "000000000000000000012c663ba30c3df38605e09a90649778ba4c2ffdbb4ab0",
+      "height": 981710
+    },
+    {
+      "hash": "00000000000000000000c83c6df2154d6b887b71122e312bef3add59c8733d95",
+      "height": 981711
+    },
+    {
+      "hash": "00000000000000000001abba59ed823dbb428bee52e91019f4fa50ba395c5e7c",
+      "height": 981712
+    },
+    {
+      "hash": "000000000000000000018eae16eb4be7e158123cee1072e79713e152369fafcf",
+      "height": 981713
+    }
+  ],
+  "seed_height": 977316,
+  "seed_rewound": true,
+  "telegram_pending": [],
+  "version": 1
+}
